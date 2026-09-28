@@ -29,7 +29,7 @@ const years = [...byYear.keys()].sort((a, b) => b - a);
         <a href={`/drops/${p.slug}`} class="spine-index__item" role="listitem">
           <span class="spine-index__num">{stamp(p.data.date)}</span>
           <span class="spine-index__title">{p.data.title}</span>
-          <span class="spine-index__date">{p.data.tags.slice(0, 3).map(t => `#${t}`).join(' ')}</span>
+          <span class="spine-index__date">{p.data.tags.slice(0, 3).join(' · ')}</span>
         </a>
       ))}
     </div>

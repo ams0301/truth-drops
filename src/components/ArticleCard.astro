@@ -26,7 +26,7 @@ const rt = readingTime(body);
 
     {data.tags.length > 0 && (
       <div class="card__tags">
-        {data.tags.slice(0, 3).map(t => <span class="tag">{t}</span>)}
+        {data.tags.slice(0, 3).map(t => <span class="tag" data-tag={t.toLowerCase().replace(/[^\w]+/g, '-')}>{t}</span>)}
       </div>
     )}
   </a>

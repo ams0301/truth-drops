@@ -307,56 +307,51 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 3rem 0; }
 
 /* ---- Reusable components ---- */
 
-/* Tag pills — typographic, with per-tag subtle tint */
+/* Subject marks — the index entry, not the hashtag.
+   Small-caps mono words, tinted by subject, middle-dot separated in lists. */
 .tag {
   display: inline-flex;
   align-items: baseline;
-  gap: .3em;
   font-family: var(--font-mono);
-  font-size: .68rem;
-  letter-spacing: .04em;
-  color: var(--text-secondary);
+  font-size: .64rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
   text-decoration: none;
-  padding: .15em .5em;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  background: transparent;
-  transition: color var(--duration-fast) var(--ease-out-expo),
-              border-color var(--duration-fast) var(--ease-out-expo),
-              background var(--duration-fast) var(--ease-out-expo),
-              transform var(--duration-fast) var(--ease-out-expo);
+  padding: 0;
+  transition: color var(--duration-fast) var(--ease-out-expo);
 }
-.tag::before { content: '#'; color: var(--text-muted); margin-right: .1em; }
-.tag:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-  background: var(--accent-pale);
-  transform: translateY(-1px);
-  text-decoration: none;
-}
+.tag:hover { color: var(--accent); text-decoration: none; }
 .tag:focus-visible {
   outline: none;
-  border-color: var(--focus);
   box-shadow: 0 0 0 3px var(--accent-pale);
 }
 
-/* Per-tag subtle tints */
-.tag[data-tag="law"] { background: var(--tag-law); color: var(--tag-law-accent); border-color: transparent; }
-.tag[data-tag="law"]:hover { background: var(--tag-law-accent); color: #fff; }
-.tag[data-tag="politics"] { background: var(--tag-politics); color: var(--tag-politics-accent); border-color: transparent; }
-.tag[data-tag="politics"]:hover { background: var(--tag-politics-accent); color: #fff; }
-.tag[data-tag="culture"] { background: var(--tag-culture); color: var(--tag-culture-accent); border-color: transparent; }
-.tag[data-tag="culture"]:hover { background: var(--tag-culture-accent); color: #fff; }
-.tag[data-tag="attention"] { background: var(--tag-attention); color: var(--tag-attention-accent); border-color: transparent; }
-.tag[data-tag="attention"]:hover { background: var(--tag-attention-accent); color: #fff; }
-.tag[data-tag="ai"] { background: var(--tag-ai); color: var(--tag-ai-accent); border-color: transparent; }
-.tag[data-tag="ai"]:hover { background: var(--tag-ai-accent); color: #fff; }
-.tag[data-tag="psychology"] { background: var(--tag-psychology); color: var(--tag-psychology-accent); border-color: transparent; }
-.tag[data-tag="psychology"]:hover { background: var(--tag-psychology-accent); color: #fff; }
-.tag[data-tag="contrarian"] { background: var(--tag-contrarian); color: var(--tag-contrarian-accent); border-color: transparent; }
-.tag[data-tag="contrarian"]:hover { background: var(--tag-contrarian-accent); color: #fff; }
-.tag[data-tag="work"] { background: var(--tag-work); color: var(--tag-work-accent); border-color: transparent; }
-.tag[data-tag="work"]:hover { background: var(--tag-work-accent); color: #fff; }
+/* Middle-dot separators between adjacent subject marks */
+.card__tags .tag + .tag::before,
+.drop__tags-list .tag + .tag::before {
+  content: '·';
+  margin-right: .65em;
+  color: var(--rule-strong);
+}
+
+/* Per-subject whisper tints — text colour, no pill */
+.tag[data-tag="law"] { color: var(--tag-law-accent); }
+.tag[data-tag="law"]:hover { color: var(--accent); }
+.tag[data-tag="politics"] { color: var(--tag-politics-accent); }
+.tag[data-tag="politics"]:hover { color: var(--accent); }
+.tag[data-tag="culture"] { color: var(--tag-culture-accent); }
+.tag[data-tag="culture"]:hover { color: var(--accent); }
+.tag[data-tag="attention"] { color: var(--tag-attention-accent); }
+.tag[data-tag="attention"]:hover { color: var(--accent); }
+.tag[data-tag="ai"] { color: var(--tag-ai-accent); }
+.tag[data-tag="ai"]:hover { color: var(--accent); }
+.tag[data-tag="psychology"] { color: var(--tag-psychology-accent); }
+.tag[data-tag="psychology"]:hover { color: var(--accent); }
+.tag[data-tag="contrarian"] { color: var(--tag-contrarian-accent); }
+.tag[data-tag="contrarian"]:hover { color: var(--accent); }
+.tag[data-tag="work"] { color: var(--tag-work-accent); }
+.tag[data-tag="work"]:hover { color: var(--accent); }
 
 /* Buttons — quiet, refined */
 .btn {
@@ -569,7 +564,7 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 3rem 0; }
   margin: 0 0 1rem;
   max-width: 52ch;
 }
-.card__tags { margin-top: 1rem; display: flex; gap: .5rem; flex-wrap: wrap; }
+.card__tags { margin-top: 1rem; display: flex; gap: .4rem; flex-wrap: wrap; }
 
 /* Row variant (archive list) */
 .card--row { padding: 1.4rem 0; }

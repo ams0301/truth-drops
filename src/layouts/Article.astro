@@ -305,7 +305,7 @@ const primaryTag = data.tags[0]?.toLowerCase().replace(/[^\w]+/g, '-') ?? '';
     text-transform: uppercase;
     margin: 0;
   }
-  .drop__tags-list { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .drop__tags-list { display: flex; gap: .4rem; flex-wrap: wrap; align-items: baseline; }
 
   @media (max-width: 720px) {
     .drop__related-grid { grid-template-columns: 1fr; }

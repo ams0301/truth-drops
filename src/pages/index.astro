@@ -68,7 +68,7 @@ const volLabel = `Vol. ${romanize(volume)} · No. ${issueNo} · ${romanize(lastY
           <div class="feature__meta">
             <p class="label label--accent">Filed <time datetime={feature.data.date.toISOString()}>{stamp(feature.data.date)}</time></p>
             <p class="label">{SITE.author}</p>
-            <p class="label">{feature.data.tags.map(t => `#${t}`).join(' ')}</p>
+            <p class="label">{feature.data.tags.join(' · ')}</p>
           </div>
           <!-- Broken Vessel on desktop + tablet -->
           <div class="feature__vessel">
@@ -169,8 +169,11 @@ const volLabel = `Vol. ${romanize(volume)} · No. ${issueNo} · ${romanize(lastY
     text-decoration: none;
     padding: .35em .75em;
     border: 1px solid var(--rule);
-    border-radius: 999px;
+    border-radius: var(--radius);
     background: var(--ink-0);
+    font-size: .66rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
     transition: color var(--duration-fast) var(--ease-out-expo),
                 border-color var(--duration-fast) var(--ease-out-expo),
                 background var(--duration-fast) var(--ease-out-expo);

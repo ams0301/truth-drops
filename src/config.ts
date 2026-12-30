@@ -1,6 +1,6 @@
 export const SITE = {
   name: 'Truth Drops',
-  tagline: 'Power, held to a higher standard.',
+  tagline: 'For the discerning citizen.',
   // plain sentence for search results, link previews and the RSS feed
   description: 'Articles by Aadarsh Mohan Sinha on politics, public money and the media, for people who vote.',
   author: 'Aadarsh Mohan Sinha',

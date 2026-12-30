@@ -6,6 +6,8 @@ export const SITE = {
   author: 'Aadarsh Mohan Sinha',
   email: 'mohanaadarsh3@gmail.com',
   url: 'https://truth-drops.mohanaadarsh3.workers.dev',
+  // Code from Google Search Console ("HTML tag" method), only the part inside content="..."
+  googleVerification: '',
   giscus: {
     enabled: false,
     repo: 'your-user/your-repo',

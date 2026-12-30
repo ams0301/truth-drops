@@ -3,24 +3,36 @@ import { SITE } from '../config';
 import { getCollection } from 'astro:content';
 import '../styles/global.css';
 import AmritDrop from '../components/AmritDrop.astro';
+import { cardFor } from '../lib/seo';
 
 const { pathname } = Astro.url;
 const year = new Date().getFullYear();
 
 const nav = [
   { href: '/', label: 'Drops' },
-  { href: '/tags', label: 'Tags' },
-  { href: '/archive', label: 'Archive' },
-  { href: '/about', label: 'About' },
+  { href: '/tags/', label: 'Tags' },
+  { href: '/archive/', label: 'Archive' },
+  { href: '/about/', label: 'About' },
 ];
 
 interface Props {
   title?: string;
   description?: string;
+  /** Title for Google and the browser tab, when it should differ from `title` */
+  seoTitle?: string;
+  /** Set on articles: adds the dates and picks the article's own preview picture */
+  article?: { slug: string; published: string; modified: string; tags: string[] };
+  /** Structured data (schema.org) describing the page to search engines */
+  jsonLd?: object;
 }
-const { title, description } = Astro.props;
-const pageTitle = title ? `${title} — ${SITE.name}` : `${SITE.name}`;
+const { title, description, seoTitle, article, jsonLd } = Astro.props;
+const shareTitle = title ?? SITE.name;
+const pageTitle = seoTitle ?? (title ? `${title} — ${SITE.name}` : SITE.name);
+const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href;
+const card = cardFor(article?.slug);
 const pageDesc = description ?? SITE.description;
+
+const FONTS = 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap';
 
 // Issue stamp data
 const issueDate = new Date().toISOString().slice(0, 10).replace(/-/g, '.');
@@ -51,7 +63,7 @@ try {
 }
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -59,14 +71,33 @@ try {
     <meta name="description" content={pageDesc} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site ?? SITE.url).href} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="max-image-preview:large" />
+    <meta name="author" content={SITE.author} />
+    {SITE.googleVerification && <meta name="google-site-verification" content={SITE.googleVerification} />}
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:site_name" content={SITE.name} />
-    <meta property="og:title" content={pageTitle} />
+    <meta property="og:title" content={shareTitle} />
     <meta property="og:description" content={pageDesc} />
+    <meta property="og:image" content={card.url} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={card.own ? shareTitle : `${SITE.name}. ${SITE.tagline}`} />
+    {article && <meta property="article:published_time" content={article.published} />}
+    {article && <meta property="article:modified_time" content={article.modified} />}
+    {article && <meta property="article:author" content={new URL('/about/', SITE.url).href} />}
+    {article?.tags.map((t) => <meta property="article:tag" content={t} />)}
     <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
+
+    <!-- Fonts, linked here so the browser finds them at once -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href={FONTS} />
 
     <meta name="theme-color" content="#0B0B0C" />
 

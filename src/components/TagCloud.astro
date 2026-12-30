@@ -17,7 +17,7 @@ const tags = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeComp
 ---
 <div class="tagcloud">
   {tags.map(([tag, n]) => (
-    <a href={`/tags/${tagSlug(tag)}`} class="tag tag--big">
+    <a href={`/tags/${tagSlug(tag)}/`} class="tag tag--big">
       {tag}<span class="tag__n">{n}</span>
     </a>
   ))}

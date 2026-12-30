@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config';
+import { aboutLd } from '../lib/seo';
 ---
-<Base title="About" description="Who writes Truth Drops, what it covers, and how to check its claims or send a correction.">
+<Base title="About" seoTitle={`About ${SITE.author} and ${SITE.name}`} description="Aadarsh Mohan Sinha writes Truth Drops, on Indian politics, public money and the media. What it covers, and how to check its claims or send a correction." jsonLd={aboutLd()}>
   <section class="shell page-head">
     <p class="page-head__eyebrow label label--accent">A Note</p>
     <h1 class="page-head__title">On this publication.</h1>

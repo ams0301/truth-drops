@@ -1,5 +1,6 @@
 ---
 title: "Muft Ka Maal, Mehnga Hisaab"
+seoTitle: "India's freebies: the real bill, state by state, 2026-27"
 subtitle: "Before the election they call it a guarantee. In court they say you have no right to it. Here is the real bill for India's freebies, and who pays it."
 description: "In five states, one cash scheme now has a bigger budget than the whole health department. The real bill for India's freebies, party by party."
 date: 2026-12-30

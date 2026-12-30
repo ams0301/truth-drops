@@ -11,7 +11,7 @@ const counts = new Map<string, number>();
 for (const p of posts) for (const t of p.data.tags) counts.set(t, (counts.get(t) ?? 0) + 1);
 const tags = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 ---
-<Base title="Index" description="Browse the publication by subject.">
+<Base title="Subject Index" description="Browse Truth Drops by subject: politics, public money, elections and more. Articles by Aadarsh Mohan Sinha.">
   <section class="shell page-head">
     <p class="page-head__eyebrow label label--accent">Subject Index</p>
     <h1 class="page-head__title">By topic.</h1>
@@ -22,7 +22,7 @@ const tags = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeComp
     <ul class="index">
       {tags.map(([tag, n]) => (
         <li class="index__row">
-          <a class="index__link" href={`/tags/${tagSlug(tag)}`}>
+          <a class="index__link" href={`/tags/${tagSlug(tag)}/`}>
             <span class="index__label">{tag}</span>
             <span class="index__count label">{n}</span>
           </a>

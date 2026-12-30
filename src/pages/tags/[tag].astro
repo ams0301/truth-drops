@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import { getCollection } from 'astro:content';
 import { tagSlug } from '../../lib/format';
+import { SITE } from '../../config';
 
 export async function getStaticPaths() {
   const posts = await getCollection('articles', (p) => !p.data.draft);
@@ -22,12 +23,12 @@ export async function getStaticPaths() {
 
 const { tag, posts } = Astro.props;
 ---
-<Base title={`On ${tag}`} description={`All pieces concerning ${tag}.`}>
+<Base title={`On ${tag}`} description={`Articles on ${tag} by ${SITE.author}: ${posts.map((p) => p.data.title).slice(0, 3).join('; ')}.`}>
   <section class="shell page-head">
     <p class="page-head__eyebrow label label--accent">Subject</p>
     <h1 class="page-head__title">{tag}.</h1>
     <p class="page-head__desc">{posts.length} {posts.length === 1 ? 'issue' : 'issues'} on this subject.</p>
-    <p class="page-head__back"><a href="/tags">← Return to the Subject Index</a></p>
+    <p class="page-head__back"><a href="/tags/">← Return to the Subject Index</a></p>
   </section>
 
   <section class="shell tag-grid-wrap">

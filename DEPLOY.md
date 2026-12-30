@@ -61,6 +61,13 @@ Your markdown here.
 Then `git push` (option A) or `npm run build && wrangler pages deploy dist` (option B).
 Categories, tags, archive, RSS, and sitemap all regenerate automatically.
 
+## Being found on Google
+
+- `seoTitle` (optional, in the frontmatter): the title Google shows. Use it when the headline does not say what the article is about in words people search for. The headline on the page stays `title`.
+- `updated` (optional, in the frontmatter): the date of a correction or update.
+- Preview picture for WhatsApp, X and Google: after adding an article, run `npm run build`, then `npm run cards`, and commit the new file in `public/og`. Without it the link shows the site's own picture.
+- `SITE.googleVerification` in `src/config.ts`: the Google Search Console code. Leave it in place once set.
+
 ## Enabling comments (optional, free)
 
 1. Make sure your repo is public on GitHub (the Astro site, not the comments repo).

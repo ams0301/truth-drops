@@ -8,7 +8,7 @@ interface Props {
 }
 const { post, variant = 'card' } = Astro.props;
 const { data, body, slug } = post;
-const url = `/drops/${slug}`;
+const url = `/drops/${slug}/`;
 const rt = readingTime(body);
 ---
 <article class:list={['card', `card--${variant}`]}>

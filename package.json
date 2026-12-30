@@ -8,6 +8,7 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "cards": "node scripts/make-cards.mjs",
     "astro": "astro"
   },
   "dependencies": {

@@ -4,6 +4,7 @@ import ArticleCard from '../components/ArticleCard.astro';
 import AmritDrop from '../components/AmritDrop.astro';
 import { SITE } from '../config';
 import { stamp, tagSlug } from '../lib/format';
+import { siteLd } from '../lib/seo';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('articles', (p) => !p.data.draft))
@@ -37,7 +38,8 @@ const romanize = (n: number): string => {
 
 const volLabel = `Vol. ${romanize(volume)} · No. ${issueNo} · ${romanize(lastYear)}`;
 ---
-<Base>
+<Base seoTitle={`${SITE.name}: ${SITE.author} on Indian politics and public money`} jsonLd={siteLd()}>
+  <h1 class="vh">{SITE.name}, by {SITE.author}</h1>
   <header class="home-masthead">
     <div class="shell home-masthead__inner">
       <div class="home-masthead__meta reveal">
@@ -49,7 +51,7 @@ const volLabel = `Vol. ${romanize(volume)} · No. ${issueNo} · ${romanize(lastY
         <nav class="home-masthead__tags reveal" aria-label="Filter by topic">
           <a href="/" class="tag-filter is-active" data-tag="all">All</a>
           {featuredTags.map(tag => (
-            <a href={`/tags/${tagSlug(tag)}`} class="tag-filter" data-tag={tagSlug(tag)}>{tag}</a>
+            <a href={`/tags/${tagSlug(tag)}/`} class="tag-filter" data-tag={tagSlug(tag)}>{tag}</a>
           ))}
         </nav>
       )}
@@ -96,7 +98,7 @@ const volLabel = `Vol. ${romanize(volume)} · No. ${issueNo} · ${romanize(lastY
 
     {rest.length > recent.length && (
       <p class="home-recent__more">
-        <a href="/archive" class="home-recent__link">Continue to the full archive →</a>
+        <a href="/archive/" class="home-recent__link">Continue to the full archive →</a>
       </p>
     )}
   </section>
@@ -106,7 +108,7 @@ const volLabel = `Vol. ${romanize(volume)} · No. ${issueNo} · ${romanize(lastY
       <p class="label label--strong">If this is your first visit</p>
       <div class="home-start__grid">
         {posts.slice(0, 3).map((p, i) => (
-          <a href={`/drops/${p.slug}`} class="home-start__item">
+          <a href={`/drops/${p.slug}/`} class="home-start__item">
             <span class="home-start__num">{i + 1}</span>
             <div>
               <h3 class="home-start__title">{p.data.title}</h3>

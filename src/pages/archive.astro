@@ -15,7 +15,7 @@ for (const p of posts) {
 }
 const years = [...byYear.keys()].sort((a, b) => b - a);
 ---
-<Base title="The Archive" description="The complete back catalogue of essays, organised by year of publication.">
+<Base title="The Archive" description="Every Truth Drops article by Aadarsh Mohan Sinha on Indian politics, public money and the media, in order of publication.">
   <section class="shell page-head">
     <p class="page-head__eyebrow label label--accent">The Archive</p>
     <h1 class="page-head__title">Every piece, in order of publication.</h1>
@@ -26,7 +26,7 @@ const years = [...byYear.keys()].sort((a, b) => b - a);
   <section class="shell spine-index-wrap reveal">
     <div class="spine-index" role="list" aria-label="Issues by spine">
       {posts.map((p) => (
-        <a href={`/drops/${p.slug}`} class="spine-index__item" role="listitem">
+        <a href={`/drops/${p.slug}/`} class="spine-index__item" role="listitem">
           <span class="spine-index__num">{stamp(p.data.date)}</span>
           <span class="spine-index__title">{p.data.title}</span>
           <span class="spine-index__date">{p.data.tags.slice(0, 3).join(' · ')}</span>

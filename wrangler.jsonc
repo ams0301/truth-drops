@@ -1,0 +1,12 @@
+{
+  // Tells Cloudflare this is a plain folder of finished pages. Without this file
+  // Cloudflare tries to set the project up by itself on every publish, and that can fail.
+  "$schema": "https://developers.cloudflare.com/workers/wrangler/configuration/",
+  "name": "truth-drops",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

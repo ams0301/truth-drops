@@ -1,0 +1,3 @@
+# Google Search Console ownership file. Cloudflare drops ".html" from addresses, and Google
+# needs this exact one, so it is served from the .txt copy. Keep both.
+/google1bdb1cdbc70fa24d.html /google1bdb1cdbc70fa24d.txt 200

@@ -1,7 +1,8 @@
 /**
  * Article text helpers, applied to every Markdown article:
  *  - [n] becomes a small link to source n (only when that source exists)
- *  - tables get their own scroll box, and number columns align right
+ *  - tables get their own scroll box, and number columns align right;
+ *    up to five columns, they tighten on phones to fit without scrolling
  *  - runs of Devanagari are marked lang="hi" so they get a suitable font
  */
 const TOKEN = /\[(\d{1,3}(?:\s*[,–-]\s*\d{1,3})*)\]|([\u0900-\u097F](?:[\u0900-\u097F\u200C\u200D\s,;:!?.'’‘“”-]*[\u0900-\u097F])?)/g;
@@ -49,6 +50,7 @@ function alignNumbers(table) {
       if (cell) cell.properties = { ...cell.properties, className: ['num'] };
     }
   }
+  return width;
 }
 
 export default function rehypeArticle() {
@@ -59,10 +61,10 @@ export default function rehypeArticle() {
       node.children = node.children.flatMap((c) => {
         if (c.type === 'text') return splitText(c.value, count);
         if (c.type !== 'element' || SKIP.has(c.tagName)) return [c];
-        if (c.tagName === 'table') alignNumbers(c);
+        const cols = c.tagName === 'table' ? alignNumbers(c) : 0;
         walk(c);
         return c.tagName === 'table'
-          ? [el('div', { className: ['table-scroll'], role: 'region', ariaLabel: 'Table, scrolls sideways', tabIndex: 0 }, [c])]
+          ? [el('div', { className: cols <= 5 ? ['table-scroll', 'table-scroll--compact'] : ['table-scroll'], role: 'region', ariaLabel: 'Table, scrolls sideways', tabIndex: 0 }, [c])]
           : [c];
       });
     };

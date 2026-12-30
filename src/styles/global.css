@@ -255,6 +255,16 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 3rem 0; }
   font-variant-numeric: tabular-nums lining-nums;
 }
 
+/* Up to five columns: tighten on phones so every column shows */
+@media (max-width: 480px) {
+  .table-scroll--compact table { font-size: .75rem; line-height: 1.4; }
+  .table-scroll--compact :is(th, td),
+  .table-scroll--compact .num { min-width: 0; padding: .7em .35em; }
+  .table-scroll--compact :is(th, td):first-child { padding-left: 0; }
+  .table-scroll--compact :is(th, td):last-child { padding-right: 0; }
+  .table-scroll--compact th { font-size: .6rem; letter-spacing: 0; line-height: 1.35; }
+}
+
 /* Inline source citations */
 .cite {
   font-family: var(--font-mono);

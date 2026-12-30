@@ -1,6 +1,8 @@
 export const SITE = {
   name: 'Truth Drops',
-  tagline: 'Plain arguments about politics, public money and the media, for people who vote.',
+  tagline: 'Power, held to a higher standard.',
+  // plain sentence for search results, link previews and the RSS feed
+  description: 'Articles by Aadarsh Mohan Sinha on politics, public money and the media, for people who vote.',
   author: 'Aadarsh Mohan Sinha',
   email: 'mohanaadarsh3@gmail.com',
   url: 'https://truth-drops.mohanaadarsh3.workers.dev',

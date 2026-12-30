@@ -1,7 +1,7 @@
 /**
  * Truth Drops — vanilla interaction layer
  * Scroll reveals, reading ribbon, sticky header shrink, footnote popovers,
- * editor note unfiling, Broken Amphora scroll fracture.
+ * editor note unfiling.
  * No frameworks. Respects prefers-reduced-motion.
  *
  * NOTE: This file is loaded as an ES module. A single SyntaxError here
@@ -234,149 +234,7 @@
   }
 
   // ============================================================
-  // 6. Broken Amphora — scroll-driven fracture (article pages)
-  //    Crack draws down (0–60%), fragments separate (60–85%),
-  //    golden flash at sign-off (95%+).
-  // ============================================================
-  function initBrokenAmphora() {
-    var vessels = document.querySelectorAll('.broken-vessel:not(.is-static)');
-    if (!vessels.length) return;
-
-    function applyFinalState(vessel) {
-      vessel.querySelectorAll('.crack-path').forEach(function (crack) {
-        crack.style.strokeDashoffset = '0';
-        crack.classList.add('active');
-      });
-      vessel.querySelectorAll('.vessel-piece').forEach(function (p) {
-        p.classList.add('separated');
-      });
-    }
-
-    if (prefersReduced) {
-      vessels.forEach(applyFinalState);
-      return;
-    }
-
-    var ticking = false;
-    var flashDone = false;
-
-    function update() {
-      var article = document.querySelector('.drop__body') || document.querySelector('main article');
-
-      // No article context (e.g. non-article pages): just show the crack
-      if (!article) {
-        vessels.forEach(function (vessel) {
-          var crack = vessel.querySelector('.crack-path');
-          if (crack) {
-            crack.style.strokeDashoffset = '0';
-            crack.classList.add('active');
-          }
-        });
-        ticking = false;
-        return;
-      }
-
-      var rect = article.getBoundingClientRect();
-      var viewportHeight = window.innerHeight;
-      var scrolled = -rect.top + viewportHeight;
-      var progress = Math.max(0, Math.min(1, scrolled / (rect.height + viewportHeight)));
-
-      vessels.forEach(function (vessel) {
-        var crack = vessel.querySelector('.crack-path');
-        var leftPiece = vessel.querySelector('.fragment-left');
-        var rightPiece = vessel.querySelector('.fragment-right');
-
-        // Crack draws from 0% to 60% of scroll
-        if (crack) {
-          var crackProgress = Math.min(1, progress / 0.6);
-          var totalLength = 180; // matches stroke-dasharray in the component CSS
-          crack.style.strokeDashoffset = (totalLength * (1 - crackProgress)).toString();
-          if (crackProgress >= 1) crack.classList.add('active');
-          else crack.classList.remove('active');
-        }
-
-        // Fragments separate from 60% to 85%
-        var sep = Math.max(0, Math.min(1, (progress - 0.6) / 0.25));
-        if (leftPiece && rightPiece && sep > 0) {
-          var tx = parseFloat(leftPiece.dataset.tx) || -12;
-          var ty = parseFloat(leftPiece.dataset.ty) || 4;
-          var rot = parseFloat(leftPiece.dataset.rot) || -3;
-
-          leftPiece.style.transform =
-            'translateX(' + (tx * sep) + 'px) translateY(' + (ty * sep) + 'px) rotate(' + (rot * sep) + 'deg)';
-          rightPiece.style.transform =
-            'translateX(' + (-tx * sep) + 'px) translateY(' + (ty * sep) + 'px) rotate(' + (-rot * sep) + 'deg)';
-
-          if (sep >= 1) {
-            leftPiece.classList.add('separated');
-            rightPiece.classList.add('separated');
-          }
-        }
-
-        // Single golden flash at sign-off
-        if (!flashDone && progress >= 0.95 && crack) {
-          flashDone = true;
-          crack.classList.add('final-flash');
-          setTimeout(function () { crack.classList.remove('final-flash'); }, 1200);
-        }
-        if (progress < 0.9) flashDone = false;
-      });
-
-      ticking = false;
-    }
-
-    function onScroll() {
-      if (!ticking) {
-        requestAnimationFrame(update);
-        ticking = true;
-      }
-    }
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    update();
-  }
-
-  // ============================================================
-  // 7. Homepage Vase Easter Egg — click to fully fracture
-  // ============================================================
-  function initVaseEasterEgg() {
-    if (prefersReduced) return;
-
-    var homeVase = document.querySelector('.feature__vessel .broken-vessel.is-static');
-    if (!homeVase) return;
-
-    var cracked = false;
-
-    homeVase.addEventListener('click', function () {
-      if (cracked) return;
-      cracked = true;
-
-      var crack = homeVase.querySelector('.crack-path');
-      if (crack) {
-        crack.style.strokeDashoffset = '0';
-        crack.classList.add('active');
-      }
-
-      setTimeout(function () {
-        var leftPiece = homeVase.querySelector('.fragment-left');
-        var rightPiece = homeVase.querySelector('.fragment-right');
-        if (leftPiece && rightPiece) {
-          leftPiece.classList.add('separated');
-          rightPiece.classList.add('separated');
-        }
-      }, 800);
-
-      setTimeout(function () {
-        if (!crack) return;
-        crack.classList.add('final-flash');
-        setTimeout(function () { crack.classList.remove('final-flash'); }, 1200);
-      }, 1600);
-    });
-  }
-
-  // ============================================================
-  // 8. Custom cursor for article body (text caret feel)
+  // 6. Custom cursor for article body (text caret feel)
   // ============================================================
   function initCustomCursor() {
     if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
@@ -400,8 +258,6 @@
     safeInit(initHeaderShrink, 'initHeaderShrink');
     safeInit(initFootnotes, 'initFootnotes');
     safeInit(initAnchorOffset, 'initAnchorOffset');
-    safeInit(initBrokenAmphora, 'initBrokenAmphora');
-    safeInit(initVaseEasterEgg, 'initVaseEasterEgg');
     safeInit(initCustomCursor, 'initCustomCursor');
   }
 

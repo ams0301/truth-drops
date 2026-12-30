@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ArticleCard from '../components/ArticleCard.astro';
-import BrokenVessel from '../components/BrokenVessel.astro';
+import BottleDrop from '../components/BottleDrop.astro';
 import { SITE } from '../config';
 import { stamp, tagSlug } from '../lib/format';
 import { getCollection } from 'astro:content';
@@ -70,9 +70,9 @@ const volLabel = `Vol. ${romanize(volume)} · No. ${issueNo} · ${romanize(lastY
             <p class="label">{SITE.author}</p>
             <p class="label">{feature.data.tags.join(' · ')}</p>
           </div>
-          <!-- Broken Vessel on desktop + tablet -->
+          <!-- Bottle and drop on desktop + tablet -->
           <div class="feature__vessel">
-            <BrokenVessel size={200} static={true} />
+            <BottleDrop size={200} />
             <p class="feature__vessel-label label">FILED</p>
           </div>
         </aside>

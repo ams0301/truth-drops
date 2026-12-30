@@ -3,7 +3,7 @@ import Base from './Base.astro';
 import ControversialBadge from '../components/ControversialBadge.astro';
 import Comments from '../components/Comments.astro';
 import ArticleCard from '../components/ArticleCard.astro';
-import BrokenVessel from '../components/BrokenVessel.astro';
+import BottleDrop from '../components/BottleDrop.astro';
 import { stamp, iso, readable, readingTime, tagSlug } from '../lib/format';
 import { SITE } from '../config';
 import { getCollection } from 'astro:content';
@@ -57,7 +57,7 @@ const primaryTag = data.tags[0]?.toLowerCase().replace(/[^\w]+/g, '-') ?? '';
 
       {showMotif && (
         <div class="drop__vessel">
-          <BrokenVessel size={140} />
+          <BottleDrop size={140} />
         </div>
       )}
     </header>

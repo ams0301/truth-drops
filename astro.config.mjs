@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import rehypeArticle from './src/lib/rehype-article.mjs';
 
 // The live address. If the domain changes, update this, `SITE.url` in src/config.ts
 // and public/robots.txt together.
@@ -10,6 +11,7 @@ export default defineConfig({
   output: 'static',
   integrations: [sitemap()],
   markdown: {
+    rehypePlugins: [rehypeArticle],
     shikiConfig: {
       theme: 'github-dark',
       wrap: true,

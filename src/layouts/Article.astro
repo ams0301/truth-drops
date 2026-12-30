@@ -74,8 +74,8 @@ const primaryTag = data.tags[0]?.toLowerCase().replace(/[^\w]+/g, '-') ?? '';
       <section class="drop__sources" aria-labelledby="sources-title">
         <h2 class="drop__sources-title" id="sources-title">Sources</h2>
         <ol class="drop__sources-list">
-          {data.sources.map(s => (
-            <li>
+          {data.sources.map((s, i) => (
+            <li id={`source-${i + 1}`}>
               <a href={s.url} rel="noopener">{s.title}</a>
               {s.publisher && <span class="drop__sources-pub">{s.publisher}</span>}
             </li>
@@ -281,6 +281,8 @@ const primaryTag = data.tags[0]?.toLowerCase().replace(/[^\w]+/g, '-') ?? '';
     color: var(--text-secondary);
   }
   .drop__sources-list li::marker { font-family: var(--font-mono); font-size: .75rem; color: var(--accent); }
+  .drop__sources-list li { scroll-margin-top: calc(var(--header-h-lg) + 1rem); }
+  .drop__sources-list li:target { color: var(--text-primary); background: var(--accent-pale); box-shadow: 0 0 0 .4em var(--accent-pale); }
   .drop__sources-list a { color: var(--text-primary); overflow-wrap: anywhere; }
   .drop__sources-list a:hover { color: var(--accent); }
   .drop__sources-pub {

@@ -216,6 +216,9 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 3rem 0; }
   line-height: 1.72;
   color: var(--text-primary);
 }
+@media (max-width: 820px) {
+  .prose { padding-inline: var(--pad-x); }
+}
 .prose > * + * { margin-top: 1.3em; }
 .prose h2 { margin-top: 2.5em; font-variation-settings: 'opsz' 48; }
 .prose h3 { margin-top: 2em; font-variation-settings: 'opsz' 36; }

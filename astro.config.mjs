@@ -1,9 +1,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Update this to your final domain when you deploy. Leave as-is for local dev.
-// On Cloudflare Pages you'll get a `https://<project>.pages.dev` URL automatically.
-const SITE = 'https://truth-drops.pages.dev';
+// The live address. If the domain changes, update this, `SITE.url` in src/config.ts
+// and public/robots.txt together.
+const SITE = 'https://truth-drops.mohanaadarsh3.workers.dev';
 
 export default defineConfig({
   site: SITE,

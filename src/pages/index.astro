@@ -42,7 +42,7 @@ const volLabel = `Vol. ${romanize(volume)} · No. ${issueNo} · ${romanize(lastY
     <div class="shell home-masthead__inner">
       <div class="home-masthead__meta reveal">
         <p class="label label--accent home-masthead__vol">{volLabel}</p>
-        <p class="home-masthead__subhead">A private quarterly. Essays, notes, and dispatches from the periphery of the algorithm.</p>
+        <p class="home-masthead__subhead">{SITE.tagline}</p>
       </div>
 
       {featuredTags.length > 0 && (
@@ -127,7 +127,7 @@ const volLabel = `Vol. ${romanize(volume)} · No. ${issueNo} · ${romanize(lastY
     <h2 class="home-cta__title">Receive each issue as it is published.</h2>
     <p class="home-cta__desc">One letter, dispatched the moment a new piece is filed. No promotions, no second email, no tracking of any kind. Or read by way of <a href="/rss.xml">RSS</a>, should you prefer your reading list without intermediaries.</p>
     <div class="home-cta__row">
-      <a href={`mailto:${SITE.email}?subject=Subscribe`} class="btn">Write to the Editor</a>
+      <a href={`mailto:${SITE.email}?subject=Subscribe`} class="btn">Write to the author</a>
       <a href="/rss.xml" class="btn btn--ghost">Subscribe via RSS</a>
     </div>
   </section>

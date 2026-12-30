@@ -11,6 +11,12 @@ const articles = defineCollection({
     controversial: z.boolean().default(false),     // shows the "uncut" badge
     uncool: z.boolean().default(false),            // shows the lime "uncool truth" badge
     draft: z.boolean().default(false),
+    // optional; listed under "Sources" at the end of the article
+    sources: z.array(z.object({
+      title: z.string(),
+      url: z.string().url(),
+      publisher: z.string().optional(),
+    })).default([]),
   }),
 });
 

@@ -3,7 +3,7 @@ import Base from './Base.astro';
 import ControversialBadge from '../components/ControversialBadge.astro';
 import Comments from '../components/Comments.astro';
 import ArticleCard from '../components/ArticleCard.astro';
-import BottleDrop from '../components/BottleDrop.astro';
+import AmritDrop from '../components/AmritDrop.astro';
 import { stamp, iso, readable, readingTime, tagSlug } from '../lib/format';
 import { SITE } from '../config';
 import { getCollection } from 'astro:content';
@@ -57,7 +57,7 @@ const primaryTag = data.tags[0]?.toLowerCase().replace(/[^\w]+/g, '-') ?? '';
 
       {showMotif && (
         <div class="drop__vessel">
-          <BottleDrop size={140} />
+          <AmritDrop size={150} />
         </div>
       )}
     </header>
@@ -181,7 +181,7 @@ const primaryTag = data.tags[0]?.toLowerCase().replace(/[^\w]+/g, '-') ?? '';
   .drop__vessel {
     margin-top: 1.5rem;
     text-align: center;
-    opacity: 0.7;
+    opacity: 1;
   }
   .drop[data-motif="false"] .drop__vessel { display: none; }
 

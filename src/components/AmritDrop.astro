@@ -1,0 +1,106 @@
+---
+/**
+ * AmritDrop — the Truth Drops mark.
+ * A slender golden vessel tilts and lets go of one glowing drop of amrit.
+ *
+ * mode "loop" : large mark. The drop gathers at the lip, falls, and becomes light.
+ * mode "once" : header mark. One drop on load and on hover, then it rests.
+ * Reduced motion: nothing moves, the drop hangs in its own light.
+ */
+interface Props { size?: number; mode?: 'loop' | 'once'; }
+const { size = 200, mode = 'loop' } = Astro.props;
+
+const small = size < 64;
+const vb = small ? [13, 0, 96, 128] : [0, 0, 116, 174];
+const id = `amrit-${mode}-${size}`;
+const u = (n: string) => `url(#${id}-${n})`;
+
+// Drawn upside down with the mouth at 0,0, then tilted into place
+const pot = 'M9.2 0C9.2 -1.4 7.4 -2 6 -3.6C4 -6 3.2 -10 3 -16C2.9 -22 2.9 -28 3.3 -33C4 -42 17.4 -48 17.4 -61C17.4 -73 7.4 -80 4 -86.6C3.6 -88 4.6 -89 6 -90C7.2 -90.9 7 -92 5.8 -92.3Q0 -93.8 -5.8 -92.3C-7 -92 -7.2 -90.9 -6 -90C-4.6 -89 -3.6 -88 -4 -86.6C-7.4 -80 -17.4 -73 -17.4 -61C-17.4 -48 -4 -42 -3.3 -33C-2.9 -28 -2.9 -22 -3 -16C-3.2 -10 -4 -6 -6 -3.6C-7.4 -2 -9.2 -1.4 -9.2 0Z';
+const bead = 'M0 -13C.7 -8.6 2.2 -5.6 4.1 -2.6C5.7 -.1 6.9 2 6.9 4.7A6.9 6.9 0 0 1 -6.9 4.7C-6.9 2 -5.7 -.1 -4.1 -2.6C-2.2 -5.6 -.7 -8.6 0 -13Z';
+
+const stops = (list: [number, string, number?][]) => list.map(([o, c, a = 1]) =>
+  `<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('');
+
+// Kept apart from the art: Astro's parser trips over nested template strings
+const landing = small ? '' : `<g transform="translate(34.4 163)"><ellipse class="amrit-bloom" rx="26" ry="7" fill="${u('h')}"/><ellipse class="amrit-ring" rx="19" ry="3.8"/><ellipse class="amrit-ring amrit-ring--late" rx="19" ry="3.8"/></g>
+<rect class="amrit-trail" x="34.15" y="88" width=".5" height="25" fill="${u('t')}"/>`;
+
+const art = `
+<defs>
+<clipPath id="${id}-c"><path d="${pot}"/></clipPath>
+<linearGradient id="${id}-m" gradientUnits="userSpaceOnUse" x1="-19" x2="19">${stops([[0, '#8A5C1C'], [.3, '#F3D995'], [.5, '#CD9B40'], [.85, '#5A3810'], [1, '#7E551F']])}</linearGradient>
+<linearGradient id="${id}-k" gradientUnits="userSpaceOnUse" x1="-5" x2="5">${stops([[0, '#6B4210'], [.2, '#B98430'], [.36, '#F6DC98'], [.5, '#CF9A3C'], [.78, '#6E430F'], [1, '#3A2207']])}</linearGradient>
+<radialGradient id="${id}-s" gradientUnits="userSpaceOnUse" cx="-5" cy="-60" r="46">${stops([[0, '#FFF6D6', .35], [.45, '#C88A2A', 0], [1, '#1C0F02', .5]])}</radialGradient>
+<radialGradient id="${id}-n" cx=".7" cy=".5" r=".75">${stops([[0, '#FFF8DC'], [.45, '#F7C948'], [1, '#7A4A10']])}</radialGradient>
+<radialGradient id="${id}-d" cx=".5" cy=".74" r=".62">${stops([[0, '#FFF9E0'], [.3, '#FFE08A'], [.68, '#F0AE2E'], [1, '#B26A12']])}</radialGradient>
+<radialGradient id="${id}-h">${stops([[0, '#FFE9A8', .6], [.25, '#F5C04A', .26], [.6, '#D4A843', .07], [1, '#D4A843', 0]])}</radialGradient>
+<linearGradient id="${id}-t" x1="0" x2="0" y1="0" y2="1">${stops([[0, '#FFE9A8', 0], [1, '#FFE9A8', .7]])}</linearGradient>
+</defs>
+<g transform="translate(28 78) rotate(47)">
+<path d="${pot}" fill="${u('m')}"/><path d="${pot}" fill="${u('s')}"/>
+<g clip-path="${u('c')}" fill="${u('k')}"><path d="M-12 -33.6H12V2H-12Z"/></g>
+<path d="M-3.1 -33.6Q0 -34.6 3.1 -33.6" stroke="${u('k')}" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+<ellipse rx="9.2" ry="2.7" fill="${u('n')}" stroke="#FFE9A8" stroke-width="${small ? 1.2 : .5}"/>
+</g>
+${landing}
+<g transform="${small ? 'translate(34.4 108) scale(1.2)' : 'translate(34.4 123) scale(.92)'}"><g class="amrit-drop">
+<circle class="amrit-halo" cy="3" r="${small ? 18 : 30}" fill="${u('h')}"/>
+<path d="${bead}" fill="${u('d')}"/>
+<path d="M-3.9 3.4C-3.9 1.2 -2.7 -.8 -1.7 -2.6" stroke="#FFF" stroke-width="1.1" stroke-linecap="round" fill="none" opacity=".85"/>
+<path d="M4.6 6.2A5 5 0 0 1 1 9.4" stroke="#FFF9E0" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".8"/>
+</g></g>`;
+---
+<svg class={`amrit amrit--${mode}`} viewBox={vb.join(' ')} width={(size * vb[2] / vb[3]).toFixed(1)} height={size} aria-hidden="true" focusable="false" set:html={art} />
+
+<style is:global>
+  .amrit { display: inline-block; overflow: visible; }
+  .amrit-drop { transform-origin: 0 -13px; }
+  .amrit-ring { fill: none; stroke: #F0C870; stroke-width: .5; opacity: 0; }
+  .amrit-bloom { opacity: 0; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .amrit--loop .amrit-drop { animation: amrit-fall 8s infinite; }
+    .amrit--loop .amrit-halo { animation: amrit-breathe 8s ease-in-out infinite; }
+    .amrit--loop .amrit-trail { animation: amrit-trail 8s infinite; }
+    .amrit--loop .amrit-bloom { animation: amrit-bloom 8s infinite; }
+    .amrit--loop .amrit-ring { animation: amrit-ring 8s infinite; }
+    .amrit--loop .amrit-ring--late { animation-delay: .4s; }
+    .amrit--once .amrit-drop { animation: amrit-settle 3s .4s both; }
+    a:hover .amrit--once .amrit-drop { animation: amrit-settle-again 2.6s both; }
+  }
+
+  /* Gathers like honey, hangs, lets go, and turns to light where it lands */
+  @keyframes amrit-fall {
+    0% { transform: translateY(-28px) scale(0); opacity: 1; animation-timing-function: cubic-bezier(.3, 0, .4, 1); }
+    40% { transform: translateY(-28px) scale(.74, .66); animation-timing-function: ease-in-out; }
+    53% { transform: translateY(-27px) scale(.84, 1.06); animation-timing-function: cubic-bezier(.5, 0, .85, .6); }
+    69% { transform: translateY(30px) scale(.95, 1.05); opacity: 1; }
+    71% { transform: translateY(38px) scale(1.25, .2); opacity: 0; }
+    100% { transform: translateY(38px) scale(0); opacity: 0; }
+  }
+  @keyframes amrit-breathe { 0%, 30% { opacity: .35; } 55%, 100% { opacity: 1; } }
+  @keyframes amrit-trail { 0%, 54% { opacity: 0; } 60% { opacity: .8; } 72%, 100% { opacity: 0; } }
+  @keyframes amrit-bloom {
+    0%, 68% { transform: scale(.3); opacity: 0; }
+    71% { transform: scale(.7); opacity: 1; animation-timing-function: ease-out; }
+    96%, 100% { transform: scale(1.5); opacity: 0; }
+  }
+  @keyframes amrit-ring {
+    0%, 69% { transform: scale(.1); opacity: 0; }
+    71% { transform: scale(.2); opacity: .9; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+    97%, 100% { transform: scale(1.25); opacity: 0; }
+  }
+  @keyframes amrit-settle {
+    0% { transform: translateY(-6.5px) scale(0); animation-timing-function: ease-out; }
+    58% { transform: translateY(-6.5px) scale(.8, .82); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+    84% { transform: translateY(1.5px) scale(.96, 1.07); }
+    100% { transform: none; }
+  }
+  @keyframes amrit-settle-again {
+    0% { transform: translateY(-6.5px) scale(0); animation-timing-function: ease-out; }
+    55% { transform: translateY(-6.5px) scale(.8, .82); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+    84% { transform: translateY(1.5px) scale(.96, 1.07); }
+    100% { transform: none; }
+  }
+</style>

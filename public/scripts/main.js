@@ -47,7 +47,9 @@
       });
     }, {
       rootMargin: '0px 0px -10% 0px',
-      threshold: 0.1
+      // Any visible part counts. A percentage never triggers for a long
+      // article: on a phone the screen is under 5% of its height.
+      threshold: 0
     });
 
     document.querySelectorAll('.reveal, .editor-note').forEach(function (el) {
